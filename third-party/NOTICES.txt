@@ -1,7 +1,7 @@
 Still Clock
 ===========
 Original application code: Copyright (c) 2026 Still Clock contributors.
-Original application code is available under the MIT License in LICENSE.txt.
+Original application code is available under the MIT License in LICENSE.
 
 ScreenClock
 -----------

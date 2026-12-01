@@ -84,7 +84,7 @@ TESTS
 Full run results are in TEST-RESULTS.txt beside the APK.
 
 LICENSE / REUSE
-Original application: MIT License, see LICENSE.txt.
+Original application: MIT License, see LICENSE.
 Focus session and clock formatting are adapted from AlexWuYh/ScreenClock (MIT).
 See third-party/NOTICES.txt for attribution and original upstream source files.
 The adapted JavaScript also contains the upstream MIT license within the APK.

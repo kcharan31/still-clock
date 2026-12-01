@@ -1,5 +1,7 @@
 # Still Clock
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 A full-screen desk clock for Android 7.0 and newer.
 
 [Download the latest APK](https://github.com/kcharan31/still-clock/releases/latest) · [Build and setup instructions](README.txt)
@@ -28,4 +30,4 @@ Native Java with an offline WebView interface. Minimum API 24, target API 28. Se
 
 ## License and credits
 
-MIT. Focus session and time-formatting logic adapted from [AlexWuYh/ScreenClock](https://github.com/AlexWuYh/ScreenClock), also MIT. Original source and license are retained in `third-party/`.
+[MIT License](LICENSE). Focus session and time-formatting logic adapted from [AlexWuYh/ScreenClock](https://github.com/AlexWuYh/ScreenClock), also MIT. Original source and license are retained in `third-party/`.
