@@ -1,0 +1,13 @@
+STILL CLOCK 1.1.0 VALIDATION
+PASS: Native Java build, Android 7 minimum SDK 24.
+PASS: APK v2 signature verification; same local signing key as version 1.0.
+PASS: 11 JavaScript focus/time/scheduling tests.
+PASS: 11 Java rotation policy and update version comparison tests.
+PASS: 64 distinct daily thoughts, stable within a day, changing across 370 consecutive day boundaries.
+PASS: Portrait and landscape UI tests; HH:MM:SS fitting without overflow and date positioned beneath time.
+PASS: Existing alarm CRUD, repeat days, timer completion, focus pause/resume, stopwatch laps and preferences tests.
+PASS: Mock native bridge checks for charging StandBy, cancellation and native timer scheduling.
+NOT VERIFIED: Real phone rotation lock, real future-release download/install flow, physical alarm audio. No phone is connected for this update.
+Updater contacts only GitHub release endpoints; validates checksum, package, newer version and signing certificate before opening Android installer.
+SHA-256: 
+fb6fec83091fad6e1a4214258b4439fdb6a3625d9691c7d655f6f49f57718506

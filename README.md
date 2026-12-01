@@ -1,2 +1,31 @@
-# still-clock
-Full-screen Android desk clock with HH:MM:SS, daily thoughts, alarms, Pomodoro, and GitHub release updates. Android 7+.
+# Still Clock
+
+A full-screen desk clock for Android 7.0 and newer.
+
+[Download the latest APK](https://github.com/kcharan31/still-clock/releases/latest) · [Build and setup instructions](README.txt)
+
+![Landscape clock](https://github.com/kcharan31/still-clock/releases/download/v1.1.0/StillClock-landscape-preview.png)
+
+## Features
+
+- Large HH:MM:SS desk display, date below, and next-alarm panel.
+- Follow-phone rotation respects Android's rotation lock; fixed portrait/landscape are optional.
+- A different original thought each day, from a 64-day rotating collection.
+- Flip, digital and analog faces; four themes; app brightness; screen stays awake while visible.
+- Alarms with repeat days, snooze, ringtone and vibration; configurable Pomodoro; countdown; lap stopwatch; world clocks.
+- Optional charging StandBy, inside the open app.
+- Automatic daily GitHub release checks while open; checksum and signing-key verification before updates. Android confirms installation.
+
+## Install
+
+Download `StillClock.apk` from Releases and open it on your phone. Install over an existing version to preserve alarms and settings. On MIUI, allow Autostart, notifications, and unrestricted battery use; test an alarm before relying on it.
+
+The clock tools work offline. Internet access is used for optional GitHub update checks and downloads. No advertising, account or analytics service.
+
+## Source and releases
+
+Native Java with an offline WebView interface. Minimum API 24, target API 28. See [README.txt](README.txt) for the Windows build, test commands, limits and signing instructions. Future releases must increment the Android version code and be signed with the same private key. Private keys are never included in this repository.
+
+## License and credits
+
+MIT. Focus session and time-formatting logic adapted from [AlexWuYh/ScreenClock](https://github.com/AlexWuYh/ScreenClock), also MIT. Original source and license are retained in `third-party/`.

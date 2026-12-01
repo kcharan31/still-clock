@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict');
+const {dailyThought,thoughts}=require('../app/src/main/assets/quotes.js');
+assert.equal(new Set(thoughts).size,thoughts.length,'thoughts are distinct');
+assert.ok(thoughts.length>=60);
+const morning=new Date(2026,11,1,0,1),evening=new Date(2026,11,1,23,59);
+assert.equal(dailyThought(morning),dailyThought(evening),'stable throughout local calendar day');
+for(let i=0;i<370;i++)assert.notEqual(dailyThought(new Date(2026,0,1+i)),dailyThought(new Date(2026,0,2+i)),'changes every day, including month/year boundaries');
+assert.notEqual(dailyThought(new Date(2026,11,31)),dailyThought(new Date(2027,0,1)));
+assert.ok(!thoughts.some(t=>/let.*day settle/i.test(t)));
+console.log('PASS daily thoughts: '+thoughts.length+' distinct originals; stable within day; change across 370 consecutive day boundaries.');

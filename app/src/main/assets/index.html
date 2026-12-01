@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="theme-color" content="#111510"><title>Still Clock</title><link rel="stylesheet" href="style.css"></head>
+<body data-theme="moss">
+<svg class="symbol-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-focus" viewBox="0 0 24 24"><path d="M8 3H4v4M16 3h4v4M4 17v4h4M20 17v4h-4"/><circle cx="12" cy="12" r="4"/></symbol>
+<symbol id="i-alarm" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="m4 3-3 4m19-4 3 4M12 9v4l3 2M5 20l-1 2m15-2 1 2"/></symbol>
+<symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M9 2h6m-3 0v4m0 4v4m6-7 2-2"/></symbol>
+<symbol id="i-stopwatch" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M9 2h6m-3 0v4m0 5v4l3-3M19 6l2 2"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8Z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1 5M4 4v7h7"/></symbol>
+<symbol id="i-skip" viewBox="0 0 24 24"><path d="m5 5 10 7-10 7ZM19 5v14"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5ZM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+<symbol id="i-coffee" viewBox="0 0 24 24"><path d="M3 8h13v7a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5ZM16 8h2a3 3 0 0 1 0 6h-2M6 2v2m4-2v2m4-2v2M2 23h16"/></symbol>
+</defs></svg>
+<div class="app-shell">
+<header class="topbar"><button class="brand" id="brand" aria-label="Still Clock home"><span class="brand-mark"><span></span></span><span>STILL<span class="brand-caption">A LITTLE ROOM FOR TIME</span></span></button><div class="top-actions"><button class="icon-button" id="desk-button" aria-label="Enter full-screen desk mode"><svg><use href="#i-expand" xlink:href="#i-expand"/></svg></button><button class="icon-button" id="settings-button" aria-label="Open settings"><svg><use href="#i-settings" xlink:href="#i-settings"/></svg></button></div></header>
+<main>
+<section id="clock-page" class="page active" aria-label="Clock">
+  <div class="clock-status"><span class="status-pill" id="awake-status"><span class="live-dot"></span> SCREEN STAYS ON</span><span id="local-zone" class="micro">LOCAL TIME</span></div>
+  <div class="clock-hero" id="clock-hero">
+    <p class="eyebrow" id="greeting"></p>
+    <div class="desk-time" id="desk-time" aria-label="Full-screen hours minutes and seconds">00:00:00</div>
+    <div class="clock-face flip-face" id="flip-face"><div class="flip-card"><span id="flip-hour">00</span><i></i></div><span class="time-colon">:</span><div class="flip-card"><span id="flip-minute">00</span><i></i></div></div>
+    <div class="clock-face digital-face hidden" id="digital-face"><span id="digital-time">00:00</span></div>
+    <div class="clock-face analog-face hidden" id="analog-face"><canvas id="analog" width="600" height="600" aria-label="Analog clock"></canvas></div>
+    <div class="clock-details"><span id="clock-date"></span><span class="detail-separator"></span><span id="clock-seconds">00</span><span id="clock-meridiem" class="hidden">AM</span></div>
+  </div>
+  <aside class="standby-panel" aria-label="StandBy date and next alarm"><div class="standby-calendar"><span class="micro" id="standby-weekday">FRIDAY</span><strong id="standby-day">27</strong><span id="standby-month">NOVEMBER</span></div><button class="standby-alarm" id="standby-alarm"><span class="micro">NEXT ALARM</span><strong id="standby-alarm-time">All clear</strong><span id="standby-alarm-label">Set your own rhythm</span></button><button class="standby-focus" id="standby-focus"><svg><use href="#i-focus" xlink:href="#i-focus"/></svg><span id="standby-focus-text">A little room to focus</span><svg><use href="#i-arrow" xlink:href="#i-arrow"/></svg></button></aside>
+  <div class="clock-below"><div class="face-controls"><div class="segmented" aria-label="Clock face"><button data-face="flip" class="selected">Flip</button><button data-face="digital">Digital</button><button data-face="analog">Analog</button></div><button class="text-button" id="night-button"><svg><use href="#i-moon" xlink:href="#i-moon"/></svg> Night</button></div>
+  <div class="next-alarm" id="next-alarm" tabindex="0" role="button" aria-label="Open alarms"><span class="round-icon"><svg><use href="#i-alarm" xlink:href="#i-alarm"/></svg></span><div><span class="micro">NEXT ALARM</span><p id="next-alarm-text">A clear morning. Set an alarm.</p></div><svg class="end-arrow"><use href="#i-arrow" xlink:href="#i-arrow"/></svg></div>
+  <div class="section-heading"><span>ELSEWHERE</span><button class="text-button" id="add-world" aria-label="Add world clock"><svg><use href="#i-plus" xlink:href="#i-plus"/></svg> City</button></div><div id="world-clocks" class="world-clocks"></div>
+  <p class="footnote">Nothing to catch up on. Just this moment.</p></div>
+</section>
+<section id="focus-page" class="page" aria-label="Pomodoro focus timer">
+  <div class="page-title"><div><p class="eyebrow">ONE THING AT A TIME</p><h1>Find your flow<span>.</span></h1></div><button class="icon-button" id="focus-settings" aria-label="Set focus and break durations"><svg><use href="#i-settings" xlink:href="#i-settings"/></svg></button></div>
+  <div class="segmented focus-modes"><button data-focus="focus" class="selected">Focus</button><button data-focus="short">Short break</button><button data-focus="long">Long break</button></div>
+  <div class="timer-orbit"><svg class="progress-ring" viewBox="0 0 320 320" aria-hidden="true"><circle class="ring-track" cx="160" cy="160" r="145"/><circle class="ring-progress" id="focus-ring" cx="160" cy="160" r="145"/></svg><div class="orbit-center"><span class="micro" id="focus-status">TIME TO FOCUS</span><span class="countdown" id="focus-time">25:00</span><span class="orbit-note" id="focus-note">Small steps. Meaningful work.</span></div></div>
+  <div class="transport"><button class="circle-button" id="focus-reset" aria-label="Reset focus timer"><svg><use href="#i-reset" xlink:href="#i-reset"/></svg></button><button class="primary-button" id="focus-toggle"><svg><use href="#i-play" xlink:href="#i-play"/></svg><span>Begin focus</span></button><button class="circle-button" id="focus-next" aria-label="Skip to next focus or break segment"><svg><use href="#i-skip" xlink:href="#i-skip"/></svg></button></div>
+  <div class="focus-stats"><div><span class="micro">FOCUSED TODAY</span><strong id="focus-today">0 min</strong></div><div><span class="micro">SESSIONS</span><strong id="focus-count">0</strong></div><div><span class="micro">YOUR RHYTHM</span><div class="session-dots" id="session-dots"><i></i><i></i><i></i><i></i></div></div></div>
+  <p class="footnote">A longer break after every four focus sessions.<br>Each segment waits for you to begin.</p>
+</section>
+<section id="alarms-page" class="page" aria-label="Alarms">
+  <div class="page-title"><div><p class="eyebrow">SOMETHING TO WAKE UP TO</p><h1>Rise in your time<span>.</span></h1></div><button class="circle-button add-button" id="add-alarm" aria-label="Add an alarm"><svg><use href="#i-plus" xlink:href="#i-plus"/></svg></button></div>
+  <div class="info-banner"><svg><use href="#i-alarm" xlink:href="#i-alarm"/></svg><span>Native alarms work when the screen is off.<br><small>On MIUI, allow Autostart and choose No restrictions.</small></span><button class="text-button" id="reliability-button">Setup</button></div>
+  <div id="alarm-list"></div>
+  <button class="outline-button wide" id="alarm-sound"><svg><use href="#i-volume" xlink:href="#i-volume"/></svg> Alarm sound & snooze</button>
+</section>
+<section id="timer-page" class="page" aria-label="Countdown timer">
+  <div class="page-title"><div><p class="eyebrow">LET TIME DO ITS THING</p><h1>A moment, measured<span>.</span></h1></div><button class="text-button" id="edit-timer">Edit</button></div>
+  <div class="timer-orbit"><svg class="progress-ring" viewBox="0 0 320 320" aria-hidden="true"><circle class="ring-track" cx="160" cy="160" r="145"/><circle class="ring-progress" id="timer-ring" cx="160" cy="160" r="145"/></svg><div class="orbit-center"><span class="micro" id="timer-label">YOUR TIMER</span><span class="countdown" id="timer-time">05:00</span><span class="orbit-note" id="timer-status">Ready when you are.</span></div></div>
+  <div class="transport"><button class="circle-button" id="timer-reset" aria-label="Reset countdown"><svg><use href="#i-reset" xlink:href="#i-reset"/></svg></button><button class="primary-button" id="timer-toggle"><svg><use href="#i-play" xlink:href="#i-play"/></svg><span>Start timer</span></button><button class="circle-button" id="timer-add" aria-label="Add one minute">+1</button></div>
+  <div class="section-heading"><span>LITTLE RITUALS</span></div><div class="presets"><button data-min="3"><span>03</span>Tea</button><button data-min="5"><span>05</span>Pause</button><button data-min="10"><span>10</span>Stretch</button><button data-min="30"><span>30</span>Read</button><button data-min="60"><span>60</span>Deep work</button></div>
+  <p class="footnote">Keeps counting when you leave the app.</p>
+</section>
+<section id="stopwatch-page" class="page" aria-label="Stopwatch">
+  <div class="page-title"><div><p class="eyebrow">EVERY LITTLE SECOND</p><h1>Make it count<span>.</span></h1></div><span class="micro" id="stopwatch-state">READY</span></div>
+  <div class="stopwatch-hero"><span id="stopwatch-time">00:00</span><span id="stopwatch-fraction">.00</span><span class="micro">MINUTES / SECONDS</span></div>
+  <div class="transport"><button class="circle-button" id="stopwatch-reset" aria-label="Reset stopwatch"><svg><use href="#i-reset" xlink:href="#i-reset"/></svg></button><button class="primary-button" id="stopwatch-toggle"><svg><use href="#i-play" xlink:href="#i-play"/></svg><span>Start</span></button><button class="circle-button" id="stopwatch-lap" aria-label="Record a lap">Lap</button></div>
+  <div class="section-heading"><span>LAPS</span><span class="micro" id="lap-total">0 RECORDED</span></div><div id="lap-list"><p class="empty-note">Start moving. Your laps will land here.</p></div>
+</section>
+</main>
+<nav class="bottom-nav" aria-label="Clock tools"><button data-page="clock" class="active"><svg><use href="#i-clock" xlink:href="#i-clock"/></svg><span>Clock</span></button><button data-page="focus"><svg><use href="#i-focus" xlink:href="#i-focus"/></svg><span>Focus</span></button><button data-page="alarms"><svg><use href="#i-alarm" xlink:href="#i-alarm"/></svg><span>Alarms</span></button><button data-page="timer"><svg><use href="#i-timer" xlink:href="#i-timer"/></svg><span>Timer</span></button><button data-page="stopwatch"><svg><use href="#i-stopwatch" xlink:href="#i-stopwatch"/></svg><span>Stopwatch</span></button></nav>
+</div>
+<button id="exit-desk" class="desk-exit" aria-label="Exit desk mode"><svg><use href="#i-close" xlink:href="#i-close"/></svg><span>Leave desk mode</span></button>
+<div id="modal-backdrop" class="modal-backdrop hidden"><section id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-heading"><h2 id="modal-title">Settings</h2><button class="icon-button" id="modal-close" aria-label="Close dialog"><svg><use href="#i-close" xlink:href="#i-close"/></svg></button></div><div id="modal-content"></div></section></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="clock-core.js"></script><script src="quotes.js"></script><script src="app.js"></script>
+</body></html>

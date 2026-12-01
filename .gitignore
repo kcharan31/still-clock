@@ -1,0 +1,15 @@
+# Never publish signing keys, credentials, local output or diagnostic logs.
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+.env
+.env.*
+local.properties
+build/
+node_modules/
+*.apk
+*.apk.idsig
+*.log
+.DS_Store

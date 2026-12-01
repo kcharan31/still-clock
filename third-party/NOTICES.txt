@@ -1,0 +1,25 @@
+Still Clock
+===========
+Original application code: Copyright (c) 2026 Still Clock contributors.
+Original application code is available under the MIT License in LICENSE.txt.
+
+ScreenClock
+-----------
+https://github.com/AlexWuYh/ScreenClock
+Copyright (c) 2026 AlexWuYh. MIT License.
+JavaScript functions in app/src/main/assets/clock-core.js are adapted from:
+ - app/src/main/java/app/screenclock/domain/focus/Focus.kt
+ - app/src/main/java/app/screenclock/domain/time/HourFormat.kt
+The focus session model (running deadline, paused remainder, completion),
+remaining-time bounds, rounded-up countdown formatting, minute limits, and
+12/24-hour formatting have been ported to JavaScript for Android 7 support.
+The original Kotlin files and full MIT license are included in this folder.
+Fetched from the main branch on 27 November 2026.
+
+GitHub projects evaluated but not incorporated:
+ - Whitestar14/pane-app (no LICENSE file in inspected snapshot)
+ - FossifyOrg/Clock (GPL-3.0; no code copied)
+ - schorschii/FsClock-Android (GPL-3.0; no code copied)
+
+Android SDK tools and Eclipse Temurin JDK are build-time tools, not bundled
+into the APK. Android framework APIs are provided by the user's device.
