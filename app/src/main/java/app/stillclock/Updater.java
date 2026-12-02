@@ -59,7 +59,7 @@ public final class Updater {
     static int compareVersions(String a,String b){
         return ReleaseVersion.compare(a,b);
     }
-    private static String safeMessage(Exception e){return e.getMessage()==null?"Please try again when online.":e.getMessage();}
+    private static String safeMessage(Exception e){for(Throwable cause=e;cause!=null;cause=cause.getCause())if(cause instanceof javax.net.ssl.SSLException||cause instanceof java.security.cert.CertificateException)return "Secure connection could not be verified. Check phone date/time and try another network. Download the latest APK from github.com/kcharan31/still-clock/releases/latest in your browser if needed.";return e.getMessage()==null?"Please try again when online.":e.getMessage();}
     private void toast(String message){activity.runOnUiThread(()->android.widget.Toast.makeText(activity,message,android.widget.Toast.LENGTH_LONG).show());}
     static HttpsURLConnection connection(String raw) throws Exception {
         URL url=new URL(raw);if(!"https".equals(url.getProtocol()))throw new Exception("HTTPS is required.");

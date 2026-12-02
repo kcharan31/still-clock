@@ -14,6 +14,7 @@ New-Item -ItemType Directory -Path $BuildDir,"$BuildDir\generated","$BuildDir\cl
 function CheckExit([string]$stage){if($LASTEXITCODE -ne 0){throw "$stage failed ($LASTEXITCODE)"}}
 $main=Join-Path $sourceRoot 'app\src\main'
 New-Item -ItemType Directory -Path "$BuildDir\resources" -Force | Out-Null
+Get-ChildItem -LiteralPath "$BuildDir\resources" -Filter "*.flat" -File | Remove-Item
 foreach($resource in (Get-ChildItem "$main\res" -File -Recurse)) { & "$BuildToolsDir\aapt2.exe" compile $resource.FullName -o "$BuildDir\resources";CheckExit 'Resources' }
 $resourceArgs=@();foreach($flat in (Get-ChildItem "$BuildDir\resources" -Filter '*.flat')){$resourceArgs+=$flat.FullName}
 & "$BuildToolsDir\aapt2.exe" link -o "$BuildDir\unsigned.apk" -I $AndroidJar --manifest "$main\AndroidManifest.xml" -A "$main\assets" --java "$BuildDir\generated" --min-sdk-version 24 --target-sdk-version 28 @resourceArgs

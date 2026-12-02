@@ -1,4 +1,4 @@
-STILL CLOCK 1.1.1
+STILL CLOCK 1.2.0
 ==============
 A quiet, full-screen Android clock for the Redmi Note 4 and Android 7.0+.
 
@@ -108,3 +108,15 @@ VERSION 1.1.1 CHANGES
  - Daily quotes have a prominent DAILY QUOTE heading and larger text.
  - The bundled 64 original daily quotes change by local calendar day.
  - Versioned assets and disabled WebView resource caching prevent stale interface code after an update.
+
+VERSION 1.2.0 CHANGES
+ - Per-alarm tone, relative volume, gradual volume, vibration and ring duration.
+ - Snooze intervals and limits, skip-next, math/typing/memory challenges and previews.
+ - Optional wake-up confirmation rings again after dismissal; alarm history.
+ - Persisted FIFO ringing and deferred alarms; sticky service recovery, reboot and app-update restoration.
+ - Emergency stop is deliberate; Back and notification actions do not dismiss a challenge.
+ - Added app-scoped Sectigo E46 and ISRG X1 roots for GitHub HTTPS on older Android.
+ - Keep phone date/time correct. TLS/hostname verification and APK signing checks remain enabled.
+ - Install this APK manually once if the old updater reports CertPathValidatorException.
+ - Android 7/API 24 retained. Real Redmi idle/reboot/audio and on-device updater checks remain pending.
+ - Movement/QR/photo missions are deferred until hardware testing is available.

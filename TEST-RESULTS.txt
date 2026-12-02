@@ -1,12 +1,15 @@
-STILL CLOCK 1.1.1 VALIDATION
-PASS: Native Java build; minimum Android API 24; versionCode 3.
-PASS: APK v2/v3 signing with the existing local signing key.
-PASS: 15 rotation policy and update-version tests, including forced desk landscape and normal-mode restoration.
-PASS: 64 distinct original daily quotes; stable within local day and changing across 370 consecutive day boundaries.
-PASS: Browser tests verify DAILY QUOTE heading and readable text in normal and desk screens.
-PASS: Browser tests verify HH:MM:SS fitting and date below time in landscape.
-PASS: Existing focus, alarms, countdown, stopwatch and settings regression tests.
-PASS: Packaged APK contains DAILY QUOTE markup, versioned quotes.js and daily selection code.
-NOT VERIFIED: Rotation sensor behavior on a physical phone, alarm audio and real update installation.
-SHA-256: 
-0603f4ce8dadf6087dfb4006621cddbb0babfc3bd5efc3e68b61a1051acd85ce
+STILL CLOCK 1.2.0 VALIDATION
+PASS: Native build, API 24 minimum, version code 4, APK v2/v3 signature verification.
+PASS: 8 Java scheduling cases including DST; 7 alarm/snooze/skip policy cases.
+PASS: 12 tests of real RingState code with fake Android services: duplicate delivery,
+FIFO overlap, snapshot persistence, snooze restore, consumption, failure rollback,
+disable cancellation and queue advancement.
+PASS: Browser regression suite, including new alarm option persistence and skip-next.
+PASS: 11 core JavaScript cases and daily quote rotation across 370 days.
+PASS: GitHub API and github.com HTTPS handshakes using only the two bundled roots
+on desktop JDK, with normal hostname verification.
+LIMITATION: release-assets host timed out in desktop JDK checks; its chain was
+observed through an OS-validated TLS connection. Actual download/install on Android
+7, native challenge interaction/audio, idle/reboot/process death and MIUI settings
+remain unverified on hardware. User has no USB currently.
+SHA-256: d34b54d9bc98f468a8259d2b1704ce8d2d4269a1a11487b797dc142461a016d9

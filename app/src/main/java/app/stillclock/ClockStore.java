@@ -19,7 +19,9 @@ public final class ClockStore {
         try {
             JSONArray events = new JSONArray(prefs(c).getString("events", "[]"));
             events.put(new JSONObject().put("kind", kind).put("label", label).put("at", System.currentTimeMillis()));
-            prefs(c).edit().putString("events", events.toString()).commit();
+            while(events.length()>100)events.remove(0);
+            JSONArray history=new JSONArray(prefs(c).getString("alarmHistory","[]"));history.put(new JSONObject().put("kind",kind).put("label",label).put("at",System.currentTimeMillis()));while(history.length()>100)history.remove(0);
+            prefs(c).edit().putString("events", events.toString()).putString("alarmHistory",history.toString()).commit();
         } catch (Exception ignored) { }
     }
     private ClockStore() { }

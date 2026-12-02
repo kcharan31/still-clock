@@ -32,9 +32,10 @@ public final class Scheduler {
             for (int i = 0; i < list.length(); i++) {
                 JSONObject a = list.getJSONObject(i);
                 if (a.getInt("id") < 1 || a.getInt("id") > 90000) return "Invalid alarm identifier.";
-                AlarmMath.next(a.getInt("hour"), a.getInt("minute"), a.optInt("days"), System.currentTimeMillis());
+                AlarmPolicy.next(a.getInt("hour"), a.getInt("minute"), a.optInt("days"), System.currentTimeMillis(), a.optLong("skipUntil"));
             }
             JSONArray old = ClockStore.alarms(c);
+            for(int n=0;n<old.length();n++){int id=old.getJSONObject(n).getInt("id");boolean enabled=false,found=false;for(int k=0;k<list.length();k++)if(list.getJSONObject(k).optInt("id")==id){found=true;enabled=list.getJSONObject(k).optBoolean("enabled");}if(!found||(old.getJSONObject(n).optBoolean("enabled")&&!enabled))RingState.cancelDeferred(c,id);}
             for (int i = 0; i < old.length(); i++) { int id=old.getJSONObject(i).getInt("id"); cancel(c, 1000+id); cancel(c, 200000+id); }
             String error = "";
             for (int i = 0; i < list.length(); i++) {
@@ -49,7 +50,7 @@ public final class Scheduler {
         } catch (Exception e) { return "Unable to save alarm: "+e.getMessage(); }
     }
     static void scheduleOne(Context c, JSONObject a) throws Exception {
-        long when=AlarmMath.next(a.getInt("hour"), a.getInt("minute"), a.optInt("days"), System.currentTimeMillis());
+        long when=AlarmPolicy.next(a.getInt("hour"), a.getInt("minute"), a.optInt("days"), System.currentTimeMillis(), a.optLong("skipUntil"));
         setClock(c, 1000+a.getInt("id"), "alarm", a.getInt("id"), a.optString("label","Alarm"), when);
     }
     static synchronized void afterAlarm(Context c, int id) {
@@ -78,6 +79,7 @@ public final class Scheduler {
         } catch(Exception e) { return "Could not schedule timer: "+e.getMessage(); }
     }
     static void restore(Context c, boolean boot) {
+        RingState.restore(c);
         JSONArray alarms=ClockStore.alarms(c);
         for(int i=0;i<alarms.length();i++) {
             try { JSONObject a=alarms.getJSONObject(i); if(a.optBoolean("enabled")) scheduleOne(c,a); } catch(Exception ignored) { }
