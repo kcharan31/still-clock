@@ -6,13 +6,13 @@ A full-screen desk clock for Android 7.0 and newer.
 
 [Download the latest APK](https://github.com/kcharan31/still-clock/releases/latest) · [Build and setup instructions](README.txt)
 
-![Landscape clock](https://github.com/kcharan31/still-clock/releases/download/v1.1.0/StillClock-landscape-preview.png)
+![Landscape clock](https://github.com/kcharan31/still-clock/releases/download/v1.1.1/StillClock-landscape-preview.png)
 
 ## Features
 
 - Large HH:MM:SS desk display, date below, and next-alarm panel.
-- Follow-phone rotation respects Android's rotation lock; fixed portrait/landscape are optional.
-- A different original thought each day, from a 64-day rotating collection.
+- Normal screens follow the phone rotation lock. Tapping full screen explicitly switches to landscape; exiting restores the normal preference.
+- A prominent DAILY QUOTE panel shows a different original quote each day, from a bundled 64-day collection.
 - Flip, digital and analog faces; four themes; app brightness; screen stays awake while visible.
 - Alarms with repeat days, snooze, ringtone and vibration; configurable Pomodoro; countdown; lap stopwatch; world clocks.
 - Optional charging StandBy, inside the open app.

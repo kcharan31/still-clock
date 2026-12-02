@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="theme-color" content="#111510"><title>Still Clock</title><link rel="stylesheet" href="style.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="theme-color" content="#111510"><title>Still Clock</title><link rel="stylesheet" href="style.css?v=1.1.1"></head>
 <body data-theme="moss">
 <svg class="symbol-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
@@ -30,7 +30,7 @@
 <section id="clock-page" class="page active" aria-label="Clock">
   <div class="clock-status"><span class="status-pill" id="awake-status"><span class="live-dot"></span> SCREEN STAYS ON</span><span id="local-zone" class="micro">LOCAL TIME</span></div>
   <div class="clock-hero" id="clock-hero">
-    <p class="eyebrow" id="greeting"></p>
+    <div class="daily-quote" id="daily-quote"><span class="quote-label">DAILY QUOTE</span><p class="daily-quote-text" id="greeting">Do one thing with your whole attention.</p></div>
     <div class="desk-time" id="desk-time" aria-label="Full-screen hours minutes and seconds">00:00:00</div>
     <div class="clock-face flip-face" id="flip-face"><div class="flip-card"><span id="flip-hour">00</span><i></i></div><span class="time-colon">:</span><div class="flip-card"><span id="flip-minute">00</span><i></i></div></div>
     <div class="clock-face digital-face hidden" id="digital-face"><span id="digital-time">00:00</span></div>
@@ -76,5 +76,5 @@
 <button id="exit-desk" class="desk-exit" aria-label="Exit desk mode"><svg><use href="#i-close" xlink:href="#i-close"/></svg><span>Leave desk mode</span></button>
 <div id="modal-backdrop" class="modal-backdrop hidden"><section id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-heading"><h2 id="modal-title">Settings</h2><button class="icon-button" id="modal-close" aria-label="Close dialog"><svg><use href="#i-close" xlink:href="#i-close"/></svg></button></div><div id="modal-content"></div></section></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="clock-core.js"></script><script src="quotes.js"></script><script src="app.js"></script>
+<script src="clock-core.js?v=1.1.1"></script><script src="quotes.js?v=1.1.1"></script><script src="app.js?v=1.1.1"></script>
 </body></html>

@@ -1,4 +1,4 @@
-STILL CLOCK 1.1.0
+STILL CLOCK 1.1.1
 ==============
 A quiet, full-screen Android clock for the Redmi Note 4 and Android 7.0+.
 
@@ -19,7 +19,7 @@ QUICK START
 1. Transfer StillClock.apk to the phone and open it in File Manager.
 2. Android 7 may ask you to allow Unknown sources. This is separate from USB debugging.
 3. Open Still Clock. Keep screen awake is enabled by default.
-4. Tap the expand icon for desk mode. Auto follows the phone rotation lock; it never forces landscape. Tap the clock to reveal
+4. Tap the expand icon for desk mode. The full-screen button explicitly switches to landscape; normal screens follow the phone rotation lock. Tap the clock to reveal
    Leave desk mode if its controls have faded. Android Back also leaves desk mode.
 5. Settings > StandBy while charging enables the charging-triggered view while the
    app is open. It does not launch over another app or bypass a secure lock screen.
@@ -101,3 +101,10 @@ VERSION 1.1.0 CHANGES
  - Internet and request-install permissions are used only by the updater.
  - Releases must contain StillClock.apk and StillClock.apk.sha256.
  - Publish future releases from the same local signing key to preserve updates.
+
+VERSION 1.1.1 CHANGES
+ - Entering full-screen desk mode always requests landscape, even with phone rotation locked.
+ - Exiting desk mode restores the normal-screen orientation preference.
+ - Daily quotes have a prominent DAILY QUOTE heading and larger text.
+ - The bundled 64 original daily quotes change by local calendar day.
+ - Versioned assets and disabled WebView resource caching prevent stale interface code after an update.
