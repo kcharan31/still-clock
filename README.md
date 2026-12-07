@@ -6,7 +6,7 @@ A full-screen desk clock for Android 7.0 and newer.
 
 [Download the latest APK](https://github.com/kcharan31/still-clock/releases/latest) · [Build and setup instructions](README.txt)
 
-![Landscape clock](https://github.com/kcharan31/still-clock/releases/download/v1.3.0/StillClock-landscape-preview.png)
+![Landscape clock](https://github.com/kcharan31/still-clock/releases/download/v1.3.1/StillClock-landscape-preview.png)
 
 ## Features
 
@@ -39,3 +39,5 @@ Native Java with an offline WebView interface. Minimum API 24, target API 28. Se
 ## License and credits
 
 [MIT License](LICENSE). Focus session and time-formatting logic adapted from [AlexWuYh/ScreenClock](https://github.com/AlexWuYh/ScreenClock), also MIT. Original source and license are retained in `third-party/`.
+
+Version 1.3.1: 64 short, original morning pep talks focused on rising and taking action, with the same local-midnight daily rotation.

@@ -1,4 +1,4 @@
-STILL CLOCK 1.3.0
+STILL CLOCK 1.3.1
 ==============
 A quiet, full-screen Android clock for the Redmi Note 4 and Android 7.0+.
 
@@ -131,3 +131,5 @@ VERSION 1.3.0 CHANGES
  - Focus prompt removed entirely from full screen.
  - Full-screen next alarm only appears when due within seven hours; otherwise clock fills the width.
  - Overnight battery savings need measurement on the phone; display remains on.
+
+Version 1.3.1: 64 short, original morning pep talks focused on rising and taking action, with the same local-midnight daily rotation.

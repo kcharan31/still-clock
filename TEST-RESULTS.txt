@@ -1,5 +1,5 @@
-STILL CLOCK 1.3.0 VALIDATION
-PASS: Native Android build, API 24 minimum/version code 5, APK v2/v3 signature verification.
+STILL CLOCK 1.3.1 VALIDATION
+PASS: Native Android build, API 24 minimum/version code 6, APK v2/v3 signature verification.
 PASS: 8 brightness policy checks: day/night boundaries, existing settings, user opt-out and normal-screen restoration.
 PASS: 11 clock-core regression tests and 64 distinct daily quotes across 370 consecutive day boundaries.
 PASS: Full browser regression suite, including alarm options, focus, timer, stopwatch, settings, landscape and charging bridge.
@@ -9,4 +9,6 @@ PASS: Clock redraws at most once/second; hidden focus controls do not redraw; ni
 PASS: Landscape preview visually inspected for large HH:MM:SS, quote and date; no next-alarm/focus panel when none is due soon.
 LIMITATIONS: No physical phone is connected. Real overnight battery savings, brightness comfort, background/idle alarm behavior
 and on-device updater installation remain unmeasured/unverified. The display deliberately remains on; battery use cannot be eliminated.
-SHA-256: b82f2d4c272fbf47cf7b7f50034a8a8c2505f67d816e77cac2c8d07982f186e3
+SHA-256: 6b966c384aaf2182b1959321f5ecbfebaad2bd1377444d41540833e2aeba0bf4
+
+1.3.1: Re-ran quote rotation, live-midnight/browser regression, native build and APK signature checks with 64 new morning pep talks.

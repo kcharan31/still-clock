@@ -48,7 +48,7 @@ public class MainActivity extends Activity {
             @Override public boolean onJsAlert(WebView v,String url,String message,JsResult result){new AlertDialog.Builder(MainActivity.this).setTitle("Still Clock").setMessage(message).setPositiveButton("OK",(d,x)->result.confirm()).setOnCancelListener(d->result.cancel()).show();return true;}
             @Override public boolean onJsConfirm(WebView v,String url,String message,JsResult result){new AlertDialog.Builder(MainActivity.this).setTitle("Still Clock").setMessage(message).setPositiveButton("Continue",(d,x)->result.confirm()).setNegativeButton("Cancel",(d,x)->result.cancel()).setOnCancelListener(d->result.cancel()).show();return true;}
         });
-        setContentView(web); applyWindow(); web.loadUrl("file:///android_asset/index.html?v=1.3.0");
+        setContentView(web); applyWindow(); web.loadUrl("file:///android_asset/index.html?v=1.3.1");
         Scheduler.restore(this,true);
         if(Build.VERSION.SDK_INT>=33)registerReceiver(chargingReceiver,new IntentFilter(Intent.ACTION_BATTERY_CHANGED),Context.RECEIVER_NOT_EXPORTED);else registerReceiver(chargingReceiver,new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
     }
@@ -108,7 +108,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void exit(){runOnUiThread(()->finish());}
         @JavascriptInterface public void checkUpdates(){updater.check(true);}
         @JavascriptInterface public void installUpdate(){updater.installCached();}
-        @JavascriptInterface public String version(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName;}catch(Exception e){return "1.3.0";}}
+        @JavascriptInterface public String version(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName;}catch(Exception e){return "1.3.1";}}
         @JavascriptInterface public void openRepository(){runOnUiThread(()->startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://github.com/"+Updater.REPOSITORY))));}
     }
 }
