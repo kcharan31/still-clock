@@ -6,18 +6,19 @@ A full-screen desk clock for Android 7.0 and newer.
 
 [Download the latest APK](https://github.com/kcharan31/still-clock/releases/latest) · [Build and setup instructions](README.txt)
 
-![Landscape clock](https://github.com/kcharan31/still-clock/releases/download/v1.2.0/StillClock-landscape-preview.png)
+![Landscape clock](https://github.com/kcharan31/still-clock/releases/download/v1.3.0/StillClock-landscape-preview.png)
 
 ## Features
 
-- Large HH:MM:SS desk display, date below, and next-alarm panel.
+- Large HH:MM:SS desk display, date below, and a next-alarm panel only when due within seven hours. No focus prompt in desk mode.
 - Normal screens follow the phone rotation lock. Tapping full screen explicitly switches to landscape; exiting restores the normal preference.
-- A prominent DAILY QUOTE panel shows a different original quote each day, from a bundled 64-day collection.
+- A prominent DAILY QUOTE panel shows a different original quote each day, from a rewritten 64-day collection; refreshes at local midnight while left open.
 - Flip, digital and analog faces; four themes; app brightness; screen stays awake while visible.
 - Alarms with per-alarm sound/relative volume, gradual volume, snooze limits, vibration and maximum ring duration.
 - Math, typing and memory dismissal challenges; delayed wake-up checks; skip-next and alarm history.
 - Durable ringing queue, persisted snooze/wake checks, reboot and package-update restoration.
-- Configurable Pomodoro; configurable Pomodoro; countdown; lap stopwatch; world clocks.
+- Configurable Pomodoro; countdown; lap stopwatch; world clocks.
+- Low-power desk mode (on by default): brightness capped at 10%, or 3% from 22:00–07:00; one clock refresh per second; hidden WebView timers paused. Keeping the display on still uses battery; real overnight savings have not been measured.
 - Optional charging StandBy, inside the open app.
 - Automatic daily GitHub release checks while open; checksum and signing-key verification before updates. Android confirms installation.
 
@@ -25,9 +26,9 @@ A full-screen desk clock for Android 7.0 and newer.
 
 Download `StillClock.apk` from Releases and open it on your phone. Install over an existing version to preserve alarms and settings. On MIUI, allow Autostart, notifications, and unrestricted battery use; test an alarm before relying on it.
 
-If the old updater reports a certificate validation error, install 1.2.0 manually once. This version adds domain-scoped public CA roots for GitHub on older Android while retaining certificate and APK signature verification.
+If the old updater reports a certificate validation error, install the latest APK manually once. This version adds domain-scoped public CA roots for GitHub on older Android while retaining certificate and APK signature verification.
 
-The 1.2.0 native alarm screens, real MIUI idle/reboot/audio behavior and on-device update installation still need physical-device testing. Movement, QR and photo missions are deferred.
+Native alarm screens, real MIUI idle/reboot/audio behavior and on-device update installation still need physical-device testing. Movement, QR and photo missions are deferred.
 
 The clock tools work offline. Internet access is used for optional GitHub update checks and downloads. No advertising, account or analytics service.
 

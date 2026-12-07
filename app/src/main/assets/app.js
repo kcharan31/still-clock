@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 var C=ClockCore,N=window.StillNative||null,$=function(id){return document.getElementById(id);},page='clock',desk=false,modalOpen=false,returnFocus=null,toastTimeout,quietTimeout,worldTick=-1;
-var settings={theme:'moss',face:'flip',awake:true,brightness:70,h24:true,seconds:true,vibrate:true,snooze:5,drift:true,standby:true,chargeStandby:false,orientation:'auto',autoUpdates:true};
+var settings={theme:'moss',face:'flip',awake:true,brightness:35,ecoDesk:true,h24:true,seconds:true,vibrate:true,snooze:5,drift:true,standby:true,chargeStandby:false,orientation:'auto',autoUpdates:true};
 var charging=false,autoDesk=false;
 var state={alarms:[],worlds:['Europe/London','America/New_York','Asia/Tokyo'],focusMode:'focus',focusDurations:{focus:25,short:5,long:15},focus:null,focusCredited:0,stats:{day:'',millis:0,sessions:0},timer:null,timerDuration:300000,timerLabel:'Your timer',sw:{running:false,elapsed:0,started:0,laps:[]}};
 var cityNames={'Asia/Kolkata':'Kolkata','Europe/London':'London','America/New_York':'New York','Asia/Tokyo':'Tokyo','Australia/Sydney':'Sydney','Asia/Dubai':'Dubai','Asia/Singapore':'Singapore','Europe/Paris':'Paris','America/Los_Angeles':'Los Angeles','Europe/Berlin':'Berlin','Asia/Hong_Kong':'Hong Kong','America/Chicago':'Chicago','Europe/Rome':'Rome','Asia/Bangkok':'Bangkok','Pacific/Auckland':'Auckland','America/Toronto':'Toronto','Asia/Seoul':'Seoul','Africa/Johannesburg':'Johannesburg','Pacific/Honolulu':'Honolulu','Asia/Kathmandu':'Kathmandu'};
@@ -19,8 +19,8 @@ function boot(){
   if(!Array.isArray(state.worlds))state.worlds=['Europe/London','America/New_York','Asia/Tokyo'];
   if(N&&state.sw.running&&mono()<state.sw.started){state.sw.running=false;state.sw.started=0;persist();}
   applySettings();bind();renderAlarms();renderWorlds();renderStats();tick();
-  setInterval(function(){tick(false);},100);window.StillApp={resume:resume,back:back,chargingChanged:chargingChanged,soundChanged:function(){toast('Alarm sound saved');if(modalOpen)openSettings();},snapshot:function(){return {state:state,settings:settings,page:page,desk:desk,charging:charging};}};
-  document.addEventListener('visibilitychange',function(){if(!document.hidden)resume();});
+  scheduleTick();window.StillApp={resume:resume,back:back,chargingChanged:chargingChanged,soundChanged:function(){toast('Alarm sound saved');if(modalOpen)openSettings();},snapshot:function(){return {state:state,settings:settings,page:page,desk:desk,charging:charging};}};
+  document.addEventListener('visibilitychange',function(){clearTimeout(tickTimerId);if(!document.hidden){resume();scheduleTick();}});
   window.addEventListener('resize',function(){if(settings.face==='analog')drawAnalog(new Date());fitDeskTime();});
   if(!N)toast('Browser preview · background alarms require the Android app');
   resume();
@@ -48,9 +48,9 @@ function bind(){
   Array.prototype.forEach.call(document.querySelectorAll('[data-focus]'),function(b){b.onclick=function(){selectFocus(b.getAttribute('data-focus'));};});
   Array.prototype.forEach.call(document.querySelectorAll('[data-min]'),function(b){b.onclick=function(){if(state.timer&&state.timer.running&&!confirm('Replace the running timer?'))return;cancelNative('timer');state.timerDuration=Number(b.getAttribute('data-min'))*60000;state.timerLabel=b.textContent.replace(/[0-9]/g,'').trim();state.timer=null;persist();tick();};});
   $('brand').onclick=function(){go('clock');};$('settings-button').onclick=openSettings;$('desk-button').onclick=function(){setDesk(true);};$('exit-desk').onclick=function(e){e.stopPropagation();setDesk(false);};
-  $('clock-hero').onclick=function(){if(desk)wakeDesk();};$('night-button').onclick=function(){settings.theme=settings.theme==='night'?'moss':'night';if(settings.theme==='night')settings.brightness=15;else settings.brightness=70;saveSettings();toast(settings.theme==='night'?'Night palette · dim display':'Day brightness restored');};
+  $('clock-hero').onclick=function(){if(desk)wakeDesk();};$('night-button').onclick=function(){settings.theme=settings.theme==='night'?'moss':'night';if(settings.theme==='night')settings.brightness=15;else settings.brightness=35;saveSettings();toast(settings.theme==='night'?'Night palette · dim display':'Day brightness restored');};
   $('next-alarm').onclick=function(){go('alarms');};$('next-alarm').onkeydown=function(e){if(e.key==='Enter')go('alarms');};$('add-world').onclick=openCities;
-  $('standby-alarm').onclick=function(){go('alarms');};$('standby-focus').onclick=function(){go('focus');};
+  $('standby-alarm').onclick=function(){go('alarms');};
   $('focus-settings').onclick=focusSettings;$('focus-toggle').onclick=toggleFocus;$('focus-reset').onclick=resetFocus;$('focus-next').onclick=nextFocus;
   $('timer-toggle').onclick=toggleTimer;$('timer-reset').onclick=resetTimer;$('timer-add').onclick=addMinute;$('edit-timer').onclick=timerSettings;
   $('add-alarm').onclick=function(){alarmEditor(null);};$('alarm-sound').onclick=openSettings;$('reliability-button').onclick=reliability;
@@ -60,7 +60,7 @@ function bind(){
   document.addEventListener('keydown',function(e){if(e.key==='Escape')back();if(modalOpen&&e.key==='Tab'){var list=$('modal').querySelectorAll('button:not([disabled]),input,select,[tabindex="0"]');var first=list[0],last=list[list.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
 }
 function go(next){if(desk)setDesk(false);page=next;Array.prototype.forEach.call(document.querySelectorAll('.page'),function(p){p.classList.toggle('active',p.id===page+'-page');});Array.prototype.forEach.call(document.querySelectorAll('[data-page]'),function(b){b.classList.toggle('active',b.getAttribute('data-page')===page);});window.scrollTo(0,0);if(page==='alarms')renderAlarms();if(page==='stopwatch')renderLaps();tick();}
-function setDesk(on){if(on)go('clock');desk=on;if(!on)autoDesk=false;document.body.classList.toggle('desk',on);document.body.classList.toggle('standby',on&&settings.standby);document.body.classList.remove('desk-quiet');if(N&&N.deskMode)N.deskMode(on);window.scrollTo(0,0);if(on){wakeDesk();setTimeout(fitDeskTime,30);if(!N&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(function(){});}else{clearTimeout(quietTimeout);if(!N&&document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();}}
+function setDesk(on){if(on)go('clock');desk=on;if(!on)autoDesk=false;document.body.classList.toggle('desk',on);document.body.classList.toggle('standby',on&&settings.standby);document.body.classList.remove('desk-quiet');if(N&&N.deskMode)N.deskMode(on);window.scrollTo(0,0);renderNextAlarm();applyEconomy(new Date());if(on){wakeDesk();setTimeout(fitDeskTime,30);if(!N&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(function(){});}else{clearTimeout(quietTimeout);if(!N&&document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();}}
 function fitDeskTime(){if(!desk)return;var element=$('desk-time'),hero=$('clock-hero'),style=getComputedStyle(hero),width=hero.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)-8,canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');ctx.font='200 100px Roboto, "Segoe UI", Arial, sans-serif';var scale=ctx.measureText('00:00:00').width/100;var size=Math.min(window.innerHeight*.49,width/scale);element.style.fontSize=Math.floor(size)+'px';}
 function chargingChanged(plugged){charging=!!plugged;if(settings.chargeStandby&&charging&&!desk&&!modalOpen){setDesk(true);autoDesk=true;}else if(!charging&&desk&&autoDesk)setDesk(false);}
 function wakeDesk(){document.body.classList.remove('desk-quiet');clearTimeout(quietTimeout);quietTimeout=setTimeout(function(){if(desk)document.body.classList.add('desk-quiet');},5500);}
@@ -68,6 +68,10 @@ function back(){if(modalOpen)closeModal();else if(desk)setDesk(false);else if(pa
 function modal(title,html){returnFocus=document.activeElement;modalOpen=true;$('modal-title').textContent=title;$('modal-content').innerHTML=html;$('modal-backdrop').classList.remove('hidden');$('modal').scrollTop=0;$('modal-close').focus();}
 function closeModal(){modalOpen=false;$('modal-backdrop').classList.add('hidden');if(returnFocus&&document.contains(returnFocus))returnFocus.focus();}
 var lastSecond=-1;
+var tickTimerId,quoteDay='',dateDay='',deskAlarmAt=0,lastDeskAlarmVisible=null;
+function refreshDeskAlarm(now){var show=C.deskAlarmVisible(deskAlarmAt,now);if(show===lastDeskAlarmVisible)return;lastDeskAlarmVisible=show;$('standby-alarm').classList.toggle('hidden',!show);document.body.classList.toggle('desk-no-alarm',!show);if(desk)setTimeout(fitDeskTime,0);}
+function scheduleTick(){clearTimeout(tickTimerId);if(document.hidden)return;tickTimerId=setTimeout(function(){tick(false);scheduleTick();},C.refreshDelay(page,!!(state.sw&&state.sw.running),Date.now()));}
+function applyEconomy(d){document.body.classList.toggle('eco-night',desk&&settings.ecoDesk&&(d.getHours()>=22||d.getHours()<7));}
 function tick(force){
   var now=Date.now(),d=new Date(now);
   if(force!==false)lastSecond=-1;
@@ -77,14 +81,14 @@ function tick(force){
     $('flip-hour').textContent=face.hour;$('flip-minute').textContent=face.minute;$('digital-time').textContent=face.hour+':'+face.minute;
     $('clock-meridiem').textContent=face.meridiem;$('clock-seconds').textContent=C.pad(d.getSeconds());
     $('desk-time').textContent=face.hour+':'+face.minute+':'+C.pad(d.getSeconds());
-    $('clock-date').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+    if(dateDay!==dayKey(d)||force!==false){dateDay=dayKey(d);$('clock-date').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
     $('standby-weekday').textContent=d.toLocaleDateString('en-GB',{weekday:'long'}).toUpperCase();$('standby-day').textContent=d.getDate();$('standby-month').textContent=d.toLocaleDateString('en-GB',{month:'long'}).toUpperCase();
-    $('greeting').textContent=StillQuotes.dailyThought(d);
-    if(settings.face==='analog')drawAnalog(d);
-    if(worldTick!==Math.floor(now/60000)){worldTick=Math.floor(now/60000);renderWorlds();renderNextAlarm();if(desk&&settings.drift){var dx=(d.getMinutes()%3-1)*4,dy=(Math.floor(d.getMinutes()/3)%3-1)*4;document.body.style.setProperty('--drift-x',dx+'px');document.body.style.setProperty('--drift-y',dy+'px');}}
+    }
+    if(quoteDay!==dayKey(d)||force!==false){quoteDay=dayKey(d);$('greeting').textContent=StillQuotes.dailyThought(d);}
+    if(page==='clock'&&!desk&&settings.face==='analog')drawAnalog(d);
+    if(worldTick!==Math.floor(now/60000)){worldTick=Math.floor(now/60000);if(page==='clock'&&!desk)renderWorlds();renderNextAlarm();applyEconomy(d);if(N&&N.refreshDisplay&&desk)N.refreshDisplay();if(desk&&settings.drift){var dx=(d.getMinutes()%3-1)*4,dy=(Math.floor(d.getMinutes()/3)%3-1)*4;document.body.style.setProperty('--drift-x',dx+'px');document.body.style.setProperty('--drift-y',dy+'px');}}
   }
-  tickFocus(now);tickTimer(now);if(page==='stopwatch')tickStopwatch();
-  $('standby-focus-text').textContent=state.focus&&state.focus.running?C.clockText(C.remaining(state.focus,now))+' · '+(state.focusMode==='focus'?'in your flow':'take a break'):'A little room to focus';
+  refreshDeskAlarm(now);tickFocus(now);tickTimer(now);if(page==='stopwatch')tickStopwatch();
 }
 function drawAnalog(d){
   var canvas=$('analog'),ctx=canvas.getContext('2d');if(!ctx)return;
@@ -134,6 +138,7 @@ function nextFocus(){
 }
 function tickFocus(now){
   if(state.focus&&state.focus.running&&C.remaining(state.focus,now)<=0)settleFocus(now);
+  if(page!=='focus')return;
   var f=state.focus,left=f?C.remaining(f,now):focusLength(),total=f?f.total:focusLength();
   var text=C.clockText(left);$('focus-time').textContent=text;$('focus-time').classList.toggle('long',text.length>5);
   $('focus-ring').style.strokeDashoffset=String(911.062*(1-left/total));
@@ -157,6 +162,7 @@ function resetTimer(){cancelNative('timer');state.timer=null;persist();tick();}
 function tickTimer(now){
   var t=state.timer;
   if(t&&t.running&&C.remaining(t,now)<=0){state.timer=Object.assign({},t,{left:0,running:false,done:true});persist();if(!N)browserAlert('Timer complete');t=state.timer;}
+  if(page!=='timer')return;
   var left=t?C.remaining(t,now):state.timerDuration,total=t?t.total:state.timerDuration,text=C.clockText(left);
   $('timer-time').textContent=text;$('timer-time').classList.toggle('long',text.length>5);$('timer-ring').style.strokeDashoffset=String(911.062*(1-left/total));
   $('timer-label').textContent=(state.timerLabel||'Your timer').toUpperCase();$('timer-status').textContent=t&&t.done?'Your moment is here.':t&&t.running?'One second at a time.':t?'Paused. No rush.':'Ready when you are.';
@@ -184,6 +190,7 @@ function alarmTime(a){var f=C.faceTime(a.hour,a.minute,settings.h24);return f.ho
 function alarmDays(mask){if(!mask)return 'One time';if(mask===127)return 'Every day';if(mask===31)return 'Weekdays';if(mask===96)return 'Weekends';return week.filter(function(w,i){return mask&(1<<i);}).join(' · ');}
 function renderNextAlarm(){
   var soonest=null,now=Date.now();state.alarms.forEach(function(a){if(a.enabled){var when=C.nextAlarm(a,now);if(!soonest||when<soonest.when)soonest={a:a,when:when};}});
+  deskAlarmAt=soonest?soonest.when:0;refreshDeskAlarm(now);
   if(!soonest){$('next-alarm-text').textContent='A clear morning. Set an alarm.';$('standby-alarm-time').textContent='All clear';$('standby-alarm-label').textContent='Set your own rhythm';return;}
   var d=new Date(soonest.when),tomorrow=new Date(now+86400000),day=dayKey(d)===dayKey(new Date())?'Today':dayKey(d)===dayKey(tomorrow)?'Tomorrow':d.toLocaleDateString('en-GB',{weekday:'short'});
   $('next-alarm-text').textContent=day+' · '+alarmTime(soonest.a)+' · '+(soonest.a.label||'Alarm');
@@ -235,13 +242,13 @@ function readAlarmOptions(a){['tone','volume','ramp','vibrate','snooze','limit',
 function switchRow(key,title,description){return '<div class="setting-row"><span>'+title+(description?'<small>'+description+'</small>':'')+'</span><button class="switch '+(settings[key]?'on':'')+'" data-setting="'+key+'" role="switch" aria-checked="'+!!settings[key]+'" aria-label="'+title+'"></button></div>';}
 function openSettings(){
   var html='<p class="setting-group-title">MAKE IT FEEL LIKE YOU</p><div class="theme-swatches">';[{id:'moss',name:'Moss',color:'#d9e6a5'},{id:'paper',name:'Paper',color:'#d9d2bf'},{id:'ember',name:'Ember',color:'#eeb58d'},{id:'night',name:'Night',color:'#6d694b'}].forEach(function(t){html+='<button class="theme-swatch '+(settings.theme===t.id?'selected':'')+'" data-theme-choice="'+t.id+'"><i style="background:'+t.color+'"></i>'+t.name+'</button>';});html+='</div>';
-  html+=switchRow('awake','Keep screen awake','While Still Clock is open, on battery or charging.');html+=switchRow('h24','24-hour time','Use 00:00–23:59.');html+=switchRow('seconds','Show seconds','Also shows the second hand on the analog face.');html+=switchRow('drift','Gentle pixel shift','Moves the clock slightly each minute in desk mode.');
+  html+=switchRow('ecoDesk','Low-power desk mode','Caps brightness at 10%, or 3% from 22:00–07:00. Screen remains on.');html+=switchRow('awake','Keep screen awake','While Still Clock is open, on battery or charging.');html+=switchRow('h24','24-hour time','Use 00:00–23:59.');html+=switchRow('seconds','Show seconds','Also shows the second hand on the analog face.');html+=switchRow('drift','Gentle pixel shift','Moves the clock slightly each minute in desk mode.');
   html+='<p class="setting-group-title">LANDSCAPE & STANDBY</p>'+switchRow('standby','StandBy-style landscape','Show next alarm beside the clock in landscape.')+switchRow('chargeStandby','StandBy while charging','Enter desk mode while charging with this app open.');
   html+='<div class="setting-row"><span>Normal screen orientation<small>Full-screen desk mode always uses landscape.</small></span><select id="screen-orientation" aria-label="Screen orientation" style="width:130px"><option value="auto">Follow phone</option><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></div>';
   html+='<div class="setting-row"><span>Display brightness<small>Only changes this app’s window.</small></span><strong id="brightness-value">'+settings.brightness+'%</strong></div><input id="brightness" aria-label="Display brightness" type="range" min="2" max="100" value="'+settings.brightness+'">';
   html+='<p class="setting-group-title">ALARM & TIMER SOUND</p>'+switchRow('vibrate','Vibration','Vibrate when alarms or countdowns finish.');html+='<div class="setting-row"><span>Snooze length</span><select id="snooze-length" aria-label="Snooze duration" style="width:110px"><option value="5">5 min</option><option value="10">10 min</option><option value="15">15 min</option></select></div>';
   var sound=N?N.soundName():'Default alarm sound';html+='<button class="setting-row wide" id="choose-sound"><span>Alarm sound<small>'+escapeHTML(sound)+'</small></span>'+icon('arrow')+'</button><button class="outline-button wide" id="test-sound" style="margin-top:16px">'+icon('volume')+'Test sound · 7 seconds</button>';
-  var version=N&&N.version?N.version():'1.2.0';
+  var version=N&&N.version?N.version():'1.3.0';
   html+='<p class="setting-group-title">APP UPDATES</p>'+switchRow('autoUpdates','Check automatically','Check GitHub once a day while the app is open.');
   html+='<button class="outline-button wide" id="check-updates">Check for updates</button><button class="text-button wide" id="install-update">Install downloaded update</button><button class="text-button wide" id="source-repository">View public source on GitHub</button>';
   html+='<p class="setting-group-title">MADE TO BE QUIET</p><p class="dialog-note">Still Clock '+escapeHTML(version)+' · Clock tools work offline. GitHub is contacted only for update checks and downloads. No ads, accounts or tracking.<br>Built for Android 7 and newer. Focus logic adapted from ScreenClock by AlexWuYh (MIT).</p><button class="outline-button wide" id="setup-settings">Alarm reliability & phone settings</button>';

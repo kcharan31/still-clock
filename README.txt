@@ -1,4 +1,4 @@
-STILL CLOCK 1.2.0
+STILL CLOCK 1.3.0
 ==============
 A quiet, full-screen Android clock for the Redmi Note 4 and Android 7.0+.
 
@@ -120,3 +120,14 @@ VERSION 1.2.0 CHANGES
  - Install this APK manually once if the old updater reports CertPathValidatorException.
  - Android 7/API 24 retained. Real Redmi idle/reboot/audio and on-device updater checks remain pending.
  - Movement/QR/photo missions are deferred until hardware testing is available.
+
+VERSION 1.3.0 CHANGES
+ - Low-power desk mode defaults on, including for existing installations.
+ - Desk brightness is capped at 10%; 22:00–07:00 caps at 3% and uses a darker palette.
+ - Normal clock wakes once per second, rather than polling ten times per second.
+ - Hidden timer/focus controls and hidden analog clock are not repainted.
+ - Paused/background WebView timers stop; native AlarmManager alarms are unchanged.
+ - Rewritten original daily quotes rotate at local midnight, including while open.
+ - Focus prompt removed entirely from full screen.
+ - Full-screen next alarm only appears when due within seven hours; otherwise clock fills the width.
+ - Overnight battery savings need measurement on the phone; display remains on.

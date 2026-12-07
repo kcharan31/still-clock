@@ -13,6 +13,8 @@
   Core.clockText=function(ms){var total=Math.ceil(Math.max(0,ms)/1000),h=Math.floor(total/3600),m=Math.floor(total%3600/60),s=total%60;return (h?h+':':'')+Core.pad(m)+':'+Core.pad(s);};
   Core.pad=function(n){return n<10?'0'+n:String(n);};
   Core.faceTime=function(hour,minute,use24){return {hour:Core.pad(use24?hour:(hour%12||12)),minute:Core.pad(minute),meridiem:use24?'':(hour<12?'AM':'PM')};};
+  Core.deskAlarmVisible=function(when,now){return isFinite(when)&&when>now&&when-now<=7*60*60*1000;};
+  Core.refreshDelay=function(page,running,now){return page==='stopwatch'&&running?100:Math.max(20,1000-now%1000);};
   Core.nextAlarm=function(a,now){now=Math.max(now,a.skipUntil||0);var d=new Date(now);d.setHours(a.hour,a.minute,0,0);for(var i=0;i<=7;i++){var weekday=(d.getDay()+6)%7;if(d.getTime()>now&&(!a.days||(a.days&(1<<weekday))))return d.getTime();d.setDate(d.getDate()+1);}return null;};
   Core.lapText=function(ms){var n=Math.floor(Math.max(0,ms)/10);return Core.pad(Math.floor(n/6000))+':'+Core.pad(Math.floor(n%6000/100))+'.'+Core.pad(n%100);};
   if(typeof module!=='undefined'&&module.exports)module.exports=Core;else root.ClockCore=Core;

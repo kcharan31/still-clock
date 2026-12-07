@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="theme-color" content="#111510"><title>Still Clock</title><link rel="stylesheet" href="style.css?v=1.2.0"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="theme-color" content="#111510"><title>Still Clock</title><link rel="stylesheet" href="style.css?v=1.3.0"></head>
 <body data-theme="moss">
 <svg class="symbol-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
@@ -37,7 +37,7 @@
     <div class="clock-face analog-face hidden" id="analog-face"><canvas id="analog" width="600" height="600" aria-label="Analog clock"></canvas></div>
     <div class="clock-details"><span id="clock-date"></span><span class="detail-separator"></span><span id="clock-seconds">00</span><span id="clock-meridiem" class="hidden">AM</span></div>
   </div>
-  <aside class="standby-panel" aria-label="StandBy date and next alarm"><div class="standby-calendar"><span class="micro" id="standby-weekday">FRIDAY</span><strong id="standby-day">27</strong><span id="standby-month">NOVEMBER</span></div><button class="standby-alarm" id="standby-alarm"><span class="micro">NEXT ALARM</span><strong id="standby-alarm-time">All clear</strong><span id="standby-alarm-label">Set your own rhythm</span></button><button class="standby-focus" id="standby-focus"><svg><use href="#i-focus" xlink:href="#i-focus"/></svg><span id="standby-focus-text">A little room to focus</span><svg><use href="#i-arrow" xlink:href="#i-arrow"/></svg></button></aside>
+  <aside class="standby-panel" aria-label="StandBy date and next alarm"><div class="standby-calendar"><span class="micro" id="standby-weekday">FRIDAY</span><strong id="standby-day">27</strong><span id="standby-month">NOVEMBER</span></div><button class="standby-alarm" id="standby-alarm"><span class="micro">NEXT ALARM</span><strong id="standby-alarm-time">All clear</strong><span id="standby-alarm-label">Set your own rhythm</span></button></aside>
   <div class="clock-below"><div class="face-controls"><div class="segmented" aria-label="Clock face"><button data-face="flip" class="selected">Flip</button><button data-face="digital">Digital</button><button data-face="analog">Analog</button></div><button class="text-button" id="night-button"><svg><use href="#i-moon" xlink:href="#i-moon"/></svg> Night</button></div>
   <div class="next-alarm" id="next-alarm" tabindex="0" role="button" aria-label="Open alarms"><span class="round-icon"><svg><use href="#i-alarm" xlink:href="#i-alarm"/></svg></span><div><span class="micro">NEXT ALARM</span><p id="next-alarm-text">A clear morning. Set an alarm.</p></div><svg class="end-arrow"><use href="#i-arrow" xlink:href="#i-arrow"/></svg></div>
   <div class="section-heading"><span>ELSEWHERE</span><button class="text-button" id="add-world" aria-label="Add world clock"><svg><use href="#i-plus" xlink:href="#i-plus"/></svg> City</button></div><div id="world-clocks" class="world-clocks"></div>
@@ -76,5 +76,5 @@
 <button id="exit-desk" class="desk-exit" aria-label="Exit desk mode"><svg><use href="#i-close" xlink:href="#i-close"/></svg><span>Leave desk mode</span></button>
 <div id="modal-backdrop" class="modal-backdrop hidden"><section id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-heading"><h2 id="modal-title">Settings</h2><button class="icon-button" id="modal-close" aria-label="Close dialog"><svg><use href="#i-close" xlink:href="#i-close"/></svg></button></div><div id="modal-content"></div></section></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="clock-core.js?v=1.2.0"></script><script src="quotes.js?v=1.2.0"></script><script src="app.js?v=1.2.0"></script>
+<script src="clock-core.js?v=1.3.0"></script><script src="quotes.js?v=1.3.0"></script><script src="app.js?v=1.3.0"></script>
 </body></html>
